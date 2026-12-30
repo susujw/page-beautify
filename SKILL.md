@@ -1,7 +1,7 @@
 ---
 name: page-beautify
 description: >-
-  Beautifies web pages by generating mockups, hero backgrounds that may include
+  Beautifies web pages by generating four mockups for selection, hero backgrounds that may include
   decorative titles, and category artwork through this skill's own image API
   config, applying MingCute icons first and Remix Icon, Iconoir, IconPark as
   supplements, then implementing the page in code. Use when the user asks to
@@ -28,6 +28,8 @@ description: >-
 生图和写页面都按这个执行。脚本会自动把核心提示词和去 AI 味约束加进每次生图请求。
 
 最好生成第一个页面图片的时候 先给我确认 可以了再接着做
+
+一次出四张图
 
 ## 何时使用
 
@@ -56,8 +58,8 @@ description: >-
 - [ ] 1. 读取现有页面、技术栈、组件库和真实内容
 - [ ] 2. 检查本 Skill 的 config.json
 - [ ] 3. 写出视觉 brief
-- [ ] 4. 生成第一张整页效果图，发给用户确认
-- [ ] 5. 用户确认可以后，再生成顶部背景图和分类图形
+- [ ] 4. 一次出四张整页效果图，发给用户选择
+- [ ] 5. 用户选定一张并确认可以后，再生成顶部背景图和分类图形
 - [ ] 6. 接入功能图标，分类图形用生图，插画用 IconPark
 - [ ] 7. 按效果图实现页面，保留原业务逻辑
 - [ ] 8. 浏览器对照效果图验收，顶图、艺术字、分类图形不能掉成普通字和图标库图标
@@ -89,19 +91,22 @@ python scripts/generate_image.py check
 
 ### 4. 生成整页效果图
 
-核心提示词固定为「现代化的页面」，再补页面类型和结构。尺寸默认自动，不要写死宽高。按 reference.md 的 mockup 提示词生成，保存到项目的 `assets/mockups/` 或现有静态资源目录：
+核心提示词固定为「现代化的页面」，再补页面类型和结构。尺寸默认自动，不要写死宽高。一次出四张图，四张都是同一页面、同一真实内容，但构图、色调和标题气质要能区分，方便选择。按 reference.md 的 mockup 提示词生成，保存到项目的 `assets/mockups/` 或现有静态资源目录：
 
 ```bash
-python scripts/generate_image.py generate --kind mockup --format png --background opaque --prompt "..." --out <项目内路径>/page-mockup.png
+python scripts/generate_image.py generate --kind mockup --format png --background opaque --prompt "..." --out <项目内路径>/page-mockup-1.png
+python scripts/generate_image.py generate --kind mockup --format png --background opaque --prompt "..." --out <项目内路径>/page-mockup-2.png
+python scripts/generate_image.py generate --kind mockup --format png --background opaque --prompt "..." --out <项目内路径>/page-mockup-3.png
+python scripts/generate_image.py generate --kind mockup --format png --background opaque --prompt "..." --out <项目内路径>/page-mockup-4.png
 ```
 
 提示词里写明：不要有ai味，不要一条线一个点那些ai风格。
 
-第一张页面图生成后立刻停下来，把图片发给用户确认。用户明确表示可以之前，不生成背景图、分类图、不下载插画、不改页面代码。用户提出修改时，按意见重出第一张页面图，再次确认。只有用户确认可以了，才接着做后续步骤。
+四张页面图都生成后立刻停下来，把四张一起发给用户选择。标出第 1 到第 4 张，分别说明差异。用户明确选定一张，并表示可以之前，不生成背景图、分类图、不下载插画、不改页面代码。用户提出修改时，按意见重出四张页面图，再次确认。只有用户选定并确认可以了，才接着做后续步骤。
 
 ### 5. 生成顶部背景和分类图形
 
-仅在用户确认第一张页面图之后执行。只给真正需要氛围图的区域出图，例如登录页、落地页头图、App 首页顶图。背景同样是现代化的页面配套画面，不要有ai味，不要一条线一个点那些ai风格。
+仅在用户从四张效果图里选定一张，并确认可以之后执行。只给真正需要氛围图的区域出图，例如登录页、落地页头图、App 首页顶图。背景同样是现代化的页面配套画面，不要有ai味，不要一条线一个点那些ai风格。
 
 顶部背景图可以包含同城生活从这里开始那些文字 就是 艺术字或者带装饰的直接生成一整张就可以了。
 
