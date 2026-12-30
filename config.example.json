@@ -1,0 +1,17 @@
+{
+  "base_url": "https://api.example.com/v1",
+  "model": "your-image-model",
+  "api_key": "",
+  "timeout_sec": 180,
+  "default_size": "auto",
+  "mockup_size": "auto",
+  "background_size": "auto",
+  "default_format": "png",
+  "mockup_format": "png",
+  "background_format": "jpeg",
+  "default_background": "auto",
+  "auth_header": "Authorization",
+  "auth_scheme": "Bearer",
+  "extra_headers": {},
+  "extra_body": {}
+}
